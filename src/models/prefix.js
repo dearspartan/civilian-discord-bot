@@ -4,17 +4,31 @@ const path = require('path');
 
 const filePath = path.join(__dirname, '../data/prefix.json');
 
-// Ensure file exists
+// Ensure data folder and file exist
+const dataDir = path.dirname(filePath);
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
 if (!fs.existsSync(filePath)) {
   fs.writeFileSync(filePath, JSON.stringify({}));
 }
 
+let prefixCache = null;
+
 const getPrefixes = () => {
-  const data = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(data);
+  if (prefixCache !== null) return prefixCache;
+  try {
+    const data = fs.readFileSync(filePath, 'utf8');
+    prefixCache = JSON.parse(data);
+  } catch (err) {
+    prefixCache = {};
+  }
+  return prefixCache;
 };
 
 const savePrefixes = (prefixes) => {
+  prefixCache = prefixes;
   fs.writeFileSync(filePath, JSON.stringify(prefixes, null, 2));
 };
 
@@ -40,3 +54,4 @@ module.exports = {
   setPrefix,
   resetPrefix
 };
+

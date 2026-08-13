@@ -1,0 +1,24 @@
+{
+  "name": "civilian-discord-bot",
+  "version": "1.0.0",
+  "description": "Moderation and Anti-Nuke Discord Bot",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "deploy": "node deploy-commands.js"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "moderation",
+    "antinuke",
+    "civilian"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -15,35 +15,44 @@ const client = new Client({
     GatewayIntentBits.GuildWebhooks,
     GatewayIntentBits.GuildInvites,
     GatewayIntentBits.GuildVoiceStates,
-    GatewayIntentBits.GuildPresences,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.GuildMessageReactions,
-    GatewayIntentBits.GuildMessageTyping,
     GatewayIntentBits.DirectMessages,
     GatewayIntentBits.DirectMessageReactions,
-    GatewayIntentBits.DirectMessageTyping,
     GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildScheduledEvents,
     GatewayIntentBits.AutoModerationConfiguration,
     GatewayIntentBits.AutoModerationExecution,
-    GatewayIntentBits.GuildMessagePolls,
-    GatewayIntentBits.DirectMessagePolls,
   ],
 });
 
 client.commands = new Collection();
 client.prefixCommands = new Collection();
 
-// Load all event listeners dynamically
-const eventsPath = path.join(__dirname, 'events');
-fs.readdirSync(eventsPath).forEach(file => {
-  const event = require(path.join(eventsPath, file));
-  if (event.once) {
-    client.once(event.name, (...args) => event.execute(...args, client));
-  } else {
-    client.on(event.name, (...args) => event.execute(...args, client));
+// Helper to register event files from a directory recursively
+const loadEventsFromDir = (dirPath) => {
+  if (!fs.existsSync(dirPath)) return;
+  const files = fs.readdirSync(dirPath, { withFileTypes: true });
+  for (const file of files) {
+    const fullPath = path.join(dirPath, file.name);
+    if (file.isDirectory()) {
+      loadEventsFromDir(fullPath);
+    } else if (file.name.endsWith('.js')) {
+      const event = require(fullPath);
+      if (event.name && typeof event.execute === 'function') {
+        if (event.once) {
+          client.once(event.name, (...args) => event.execute(...args, client));
+        } else {
+          client.on(event.name, (...args) => event.execute(...args, client));
+        }
+        console.log(`⚡ Loaded event listener: ${event.name} (${file.name})`);
+      }
+    }
   }
-});
+};
+
+// Load standard events & antinuke protection event listeners
+loadEventsFromDir(path.join(__dirname, 'events'));
+loadEventsFromDir(path.join(__dirname, 'antinuke/protection'));
 
 // Load Slash Commands
 require('./handlers/loadSlashCommands')(client);
@@ -59,3 +68,4 @@ if (!token) {
 }
 
 client.login(token);
+

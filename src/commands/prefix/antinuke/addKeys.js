@@ -9,6 +9,13 @@ module.exports = {
   aliases: ['cc'],
   description: 'Add users to whitelist levels: owner, coowner, admin, trustedbot.',
   async execute(message, args) {
+    if (!message.guild) return message.reply('❌ This command can only be used in a server.');
+
+    // Only server owner or co-owners can manage civil code keys
+    if (message.author.id !== message.guild.ownerId) {
+      return message.reply('❌ Only the **server owner** can modify Civil Code settings.');
+    }
+
     if (!args.length) {
       return message.reply('Usage: `civilcode <level> <@user>`\nLevels: `owner`, `coowner`, `admin`, `trustedbot`');
     }
@@ -16,7 +23,7 @@ module.exports = {
     const [level, userMention] = args;
     const userId = userMention?.match(/\d+/)?.[0];
 
-    if (!userId) return message.reply('Please mention a valid user.');
+    if (!userId) return message.reply('Please mention a valid user or provide a valid ID.');
     if (!['owner', 'coowner', 'admin', 'trustedbot'].includes(level.toLowerCase()))
       return message.reply('Invalid level. Use: `owner`, `coowner`, `admin`, `trustedbot`.');
 
@@ -25,44 +32,54 @@ module.exports = {
       fs.mkdirSync(dataDir, { recursive: true });
     }
 
-    let data = {
-      owner: '',
+    let allGuildData = {};
+    if (fs.existsSync(filePath)) {
+      try {
+        const raw = fs.readFileSync(filePath, 'utf8');
+        allGuildData = JSON.parse(raw);
+      } catch (err) {
+        console.error('Error reading civilcode.json:', err);
+        allGuildData = {};
+      }
+    }
+
+    const guildId = message.guild.id;
+    const guildData = allGuildData[guildId] || {
+      owner: message.guild.ownerId,
       coOwners: [],
       admins: [],
       trustedBots: []
     };
 
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath);
-      data = JSON.parse(raw);
-    }
-
     switch (level.toLowerCase()) {
       case 'owner':
-        if (data.owner && data.owner !== userId)
-          return message.reply(`There is already an owner set: <@${data.owner}>`);
-        data.owner = userId;
+        if (guildData.owner && guildData.owner !== userId)
+          return message.reply(`There is already an owner set: <@${guildData.owner}>`);
+        guildData.owner = userId;
         break;
       case 'coowner':
-        if (data.coOwners.includes(userId))
+        if (guildData.coOwners.includes(userId))
           return message.reply('User is already a co-owner.');
-        if (data.coOwners.length >= 2)
-          return message.reply('You can only have 2 co-owners.');
-        data.coOwners.push(userId);
+        if (guildData.coOwners.length >= 2)
+          return message.reply('You can only have up to 2 co-owners.');
+        guildData.coOwners.push(userId);
         break;
       case 'admin':
-        if (data.admins.includes(userId))
+        if (guildData.admins.includes(userId))
           return message.reply('User is already an admin.');
-        data.admins.push(userId);
+        guildData.admins.push(userId);
         break;
       case 'trustedbot':
-        if (data.trustedBots.includes(userId))
+        if (guildData.trustedBots.includes(userId))
           return message.reply('Bot is already trusted.');
-        data.trustedBots.push(userId);
+        guildData.trustedBots.push(userId);
         break;
     }
 
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-    return message.reply(`✅ Successfully added <@${userId}> as **${level.toLowerCase()}**.`);
+    allGuildData[guildId] = guildData;
+    fs.writeFileSync(filePath, JSON.stringify(allGuildData, null, 2));
+
+    return message.reply(`✅ Successfully added <@${userId}> as **${level.toLowerCase()}** for this server.`);
   },
 };
+

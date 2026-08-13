@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+logs/
+
+# Local Data Stores (to prevent committing live guild configs)
+src/data/*.json
+!src/data/.gitkeep
+
+# System & OS Files
+.DS_Store
+Thumbs.db
