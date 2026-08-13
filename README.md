@@ -1,11 +1,11 @@
-# 🛡️ CIVILIAN — Advanced Discord Security & Moderation Bot
+# 🛡️ CIVILIAN — Advanced Discord Security, Moderation & Leveling Bot
 
 [![Discord.js](https://img.shields.io/badge/discord.js-v14.14.1-blue.svg?logo=discord&logoColor=white)](https://discord.js.org/)
 [![Node.js](https://img.shields.io/badge/node.js-%3E%3D18.0.0-brightgreen.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Security](https://img.shields.io/badge/protection-Anti--Nuke-red.svg)](#-anti-nuke--server-security)
 
-**Civilian** is a high-performance, feature-complete Discord bot engineered for server security, automated anti-nuke protection, streamlined moderation, and interactive member utilities. Built with **Node.js** and **Discord.js v14**.
+**Civilian** is a high-performance, feature-complete Discord bot engineered for server security, automated anti-nuke protection, streamlined moderation, leveling & rank rewards, and interactive member utilities. Built with **Node.js** and **Discord.js v14**.
 
 ---
 
@@ -25,6 +25,13 @@
   - `5 Warnings` ➔ Kick from Server
   - `7 Warnings` ➔ Permanent Ban
 - **Timed Punishments**: Issue timed bans (`/tempban`) with automated background expiration timers.
+
+### ⭐ Leveling & XP System
+- **Anti-Spam XP Engine**: Earn 15–25 XP per message with a 60-second cooldown per user to prevent spam farming.
+- **Rank Progress Cards (`/rank`)**: View level, XP progress bar `[▓▓▓▓▓░░░░░]`, total server rank `#`, and XP needed for next level.
+- **Interactive Server Leaderboard (`/leaderboard`)**: Browse top 10 server members sorted by Level & XP with interactive `◀️ Prev` and `▶️ Next` page buttons.
+- **Automated Level Reward Roles (`/levelroles`)**: Configure milestone level role rewards (e.g. Level 5 ➔ `@Active Member`) that auto-assign when members level up.
+- **Level Announcements (`/setleveling`)**: Configure custom announcement channels or toggle level-up notifications.
 
 ### 🎨 Interactive Self-Role Panels (`/setup-roles`)
 - **Flexible UI Components**: Create self-role assignment embeds using **Interactive Buttons** or **Dropdown Select Menus**.
@@ -53,6 +60,10 @@
 | `/warnings` | Slash | View warning history and active infraction points for a user |
 | `/clearwarns` | Slash | Clear all accumulated warnings for a user |
 | `/tempban` | Slash | Temporarily ban a user for a specified duration |
+| `/rank` | Slash / Prefix | View your or another user's level, XP, and rank card |
+| `/leaderboard` | Slash / Prefix | View top server members by Level & XP with page buttons |
+| `/levelroles` | Slash | Configure automated level-up role rewards (`add`, `remove`, `list`) |
+| `/setleveling` | Slash | Enable/disable level-up announcements & set custom channel |
 | `/setup-roles` | Slash | Create an interactive self-role panel with buttons/dropdowns |
 | `/userinfo` | Slash | View detailed account age, join position, and top roles |
 | `/serverinfo` | Slash | View server statistics, human/bot breakdown, and boost tier |
@@ -115,7 +126,7 @@ To ensure full functionality, enable the following **Privileged Gateway Intents*
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/dearspartan/civilian-discord-bot/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/dearspartan/civilian-discord-bot.git/issues).
 
 ---
 

@@ -15,7 +15,7 @@ module.exports = {
         .setTitle('📜 Civilian Bot — Command & Feature Guide')
         .setColor('#00FF7F')
         .setDescription(
-          `Welcome to **Civilian**, an all-in-one Discord Security, Moderation, and Utility bot!\n\n` +
+          `Welcome to **Civilian**, an all-in-one Discord Security, Moderation, Leveling, and Utility bot!\n\n` +
           `Select a category from the dropdown menu below to view specific commands and instructions.`
         )
         .addFields(
@@ -27,6 +27,11 @@ module.exports = {
           {
             name: '🔨 Moderation & Infractions',
             value: 'Bans, kicks, mutes, tempbans, `/warn` system, and 3-channel `/setlogs` audit logging.',
+            inline: false,
+          },
+          {
+            name: '⭐ Leveling & Ranking',
+            value: '`/rank` cards, `/leaderboard`, `/levelroles` auto-rewards, and `/setleveling`.',
             inline: false,
           },
           {
@@ -69,17 +74,19 @@ module.exports = {
         .setFooter({ text: 'Moderation System • Required Permission: Staff/Admin' });
     } else if (value === 'utility') {
       embed
-        .setTitle('🛠️ Utility & Reaction Roles Commands')
+        .setTitle('🛠️ Utility & Leveling Commands')
         .setColor('#7289DA')
-        .setDescription('Interactive self-assignable role panels, profile cards, and server tools.')
+        .setDescription('Interactive self-assignable role panels, level ranking cards, leaderboards, and server tools.')
         .addFields(
-          { name: '`/setup-roles <title> <desc> <roles...>`', value: 'Generate a button or dropdown self-assignable role panel.' },
+          { name: '`/rank [user]` / `!rank`', value: 'Display your or another user\'s level, XP progress bar, and server rank `#`.' },
+          { name: '`/leaderboard` / `!lb`', value: 'View top server members by Level & XP with interactive page buttons.' },
+          { name: '`/levelroles <add/remove/list>`', value: 'Configure level reward roles that auto-assign upon leveling up.' },
+          { name: '`/setleveling <status> [channel]`', value: 'Enable/disable level-up announcements & set custom channel.' },
+          { name: '`/setup-roles <title> <desc> ...`', value: 'Generate a button or dropdown self-assignable role panel.' },
           { name: '`/userinfo [user]`', value: 'Display account age, join date, join position `#`, top role, and permissions.' },
           { name: '`/serverinfo`', value: 'Display server stats, member count (humans vs bots), and Boost Status.' },
-          { name: '`!swipe [emoji] (or reply)`', value: 'Steal emojis/stickers from messages with interactive buttons.' },
-          { name: '`!snipe`', value: 'View the most recently deleted message in the channel.' },
-          { name: '`!banner <user|server>` / `!avatar`', value: 'Display high-resolution user/server banners or avatars.' },
-          { name: '`!setprefix <newPrefix>` / `!resetprefix`', value: 'Configure custom server command prefix (Default: `!`).' }
+          { name: '`!swipe [emoji]`', value: 'Steal emojis/stickers from messages with interactive buttons.' },
+          { name: '`!snipe`', value: 'View the most recently deleted message in the channel.' }
         )
         .setFooter({ text: 'Civilian Utilities • Available to all members' });
     }
